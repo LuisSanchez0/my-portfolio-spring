@@ -1,0 +1,13 @@
+services:
+  course-spring-boot:
+    image: postgres:17-alpine
+    container_name: db-spring
+    restart: always
+    ports:
+      - 5450:5432
+    environment:
+      - POSTGRES_USER=alumno
+      - POSTGRES_PASSWORD=123456
+      - POSTGRES_DB=portfolio
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
