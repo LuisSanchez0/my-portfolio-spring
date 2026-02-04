@@ -1,9 +1,6 @@
 package com.luis.cursospringboot.portfolio.myportfoliobackend.controller;
 
-import com.luis.cursospringboot.portfolio.myportfoliobackend.service.IEducationsService;
-import com.luis.cursospringboot.portfolio.myportfoliobackend.service.IExperiencesService;
-import com.luis.cursospringboot.portfolio.myportfoliobackend.service.IPersonalInfoService;
-import com.luis.cursospringboot.portfolio.myportfoliobackend.service.ISkillService;
+import com.luis.cursospringboot.portfolio.myportfoliobackend.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +15,7 @@ public class IndexController {
     private final IEducationsService educationsService;
     private final IExperiencesService experiencesService;
     private final ISkillService skillService;
+    private final IProjectService projectService;
 
     @GetMapping("/")
     public String showIndex(Model model){
@@ -25,6 +23,7 @@ public class IndexController {
         model.addAttribute("experienceList", experiencesService.findAll() );
         model.addAttribute("educationList", educationsService.findAll() );
         model.addAttribute("skills", skillService.findAll() );
+        model.addAttribute("projectsList", projectService.findAll());
         return "index";
     }
 }
