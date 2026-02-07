@@ -1,7 +1,7 @@
 package com.luis.cursospringboot.portfolio.myportfoliobackend.controller;
 
 import com.luis.cursospringboot.portfolio.myportfoliobackend.dto.ProjectDto;
-import com.luis.cursospringboot.portfolio.myportfoliobackend.dto.ProjectMapper;
+import com.luis.cursospringboot.portfolio.myportfoliobackend.mapper.ProjectMapper;
 import com.luis.cursospringboot.portfolio.myportfoliobackend.model.Project;
 import com.luis.cursospringboot.portfolio.myportfoliobackend.service.FileStorageService;
 import com.luis.cursospringboot.portfolio.myportfoliobackend.service.IProjectService;

@@ -1,24 +1,20 @@
 package com.luis.cursospringboot.portfolio.myportfoliobackend.service;
 
-import com.luis.cursospringboot.portfolio.myportfoliobackend.exception.ValidationException;
 import com.luis.cursospringboot.portfolio.myportfoliobackend.model.Education;
 import com.luis.cursospringboot.portfolio.myportfoliobackend.repository.IEducationsRepository;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.BeanPropertyBindingResult;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.Validator;
 
 import java.util.List;
 import java.util.Optional;
 
-@AllArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class EducationsServiceImpl implements IEducationsService{
 
     private final IEducationsRepository educationRepository;
-    private final Validator validator;
 
     @Override
     @Transactional( readOnly = true )
@@ -34,19 +30,12 @@ public class EducationsServiceImpl implements IEducationsService{
     @Override
     @Transactional
     public Education save(Education education) {
-        BindingResult result = new BeanPropertyBindingResult( education, "education");
-        validator.validate( education, result );
-        if ( result.hasErrors() ){
-            throw new ValidationException( result );
-        }
-
         return educationRepository.save(education);
     }
 
     @Override
     @Transactional
     public void deleteById(Long id) {
-        System.out.println("Eliminando educación por ID: " + id + " en el servicio...");
         educationRepository.deleteById(id);
     }
 
