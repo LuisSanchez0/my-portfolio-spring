@@ -31,3 +31,5 @@ INSERT INTO projects
 VALUES
     ('Portfolio Personal', 'Un portafolio web para mostrar mis habilidades y proyectos.', 'img/projects/project2.jpg', 'https://github.com/myusername/my-portfolio', 1),
     ('Aplicación de E-commerce', 'Plataforma de comercio electrónico con carrito de compras y pasarela de pago.', 'img/projects/project1.jpg', 'https://github.com/myusername/ecommerce-app', 1);
+
+INSERT INTO users (username, password, enabled) VALUES ('admin', '$2a$10$TmEppqYElq9pLWxX0ngrHujiodBkNP6IeXtps/dbiFoy09EecHPaS', TRUE);
